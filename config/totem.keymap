@@ -16,16 +16,6 @@
 
 / {
     behaviors {
-        // tap: the keycode in the binding's second cell, hold: Option
-        alfred_opt: alfred_opt {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            bindings = <&kp>, <&kp>;
-            display-name = "Alfred/Option";
-        };
-
         // Left outer thumb. tap: Cmd+Space (input source toggle, macOS
         // shortcut 61), hold: Cmd. Balanced, so a Cmd shortcut stays Cmd only
         // while Cmd is held until the other key is released; letting Cmd go
@@ -130,7 +120,7 @@
            &kp Q  &kp W  &kp E     &kp R  &kp T    &kp Y      &kp U            &kp I          &kp O    &kp P
            &kp A  &kp S  &kp D     &kp F  &kp G    &kp H      &kp J            &kp K          &kp L    &kp SEMI
 &kp LCTRL  &kp Z  &kp X  &kp C     &kp V  &kp B    &kp N      &kp M            &kp COMMA      &kp DOT  &kp FSLH  &kp APOS
-                         &cmd_lang LGUI LG(SPACE)  &sym_sig  &nav_sig    &kp SPACE  &kp RIGHT_SHIFT  &alfred_opt RALT LA(LS(RET))
+                         &cmd_lang LGUI LG(SPACE)  &sym_sig  &nav_sig    &kp SPACE  &kp RIGHT_SHIFT  &kp RALT
             >;
         };
 
@@ -145,11 +135,13 @@
 
         // , and . = Cmd+{ / Cmd+} (previous / next tab): two keys instead of
         // the Cmd thumb, SYM and W or E.
+        // / = Option+Shift+Return, Alfred's hotkey (the right thumb is plain
+        // Option, with no tap action).
         sym_func {
             bindings = <
            &kp ESC        &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LS(TAB)       &swapper          &kp F1   &kp F2           &kp F3              &kp F4               &kp F5
            &kp TAB        &kp LBKT              &kp RBKT               &kp ENTER         &kp BSLH          &kp F6   &kp F7           &kp F8              &kp F9               &kp F10
-&kp GRAVE  &kp LESS_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp GREATER_THAN  &kp UNDERSCORE    &kp F11  &kp F12          &kp LG(LEFT_BRACE)  &kp LG(RIGHT_BRACE)  &kp F15  &kp F16
+&kp GRAVE  &kp LESS_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp GREATER_THAN  &kp UNDERSCORE    &kp F11  &kp F12          &kp LG(LEFT_BRACE)  &kp LG(RIGHT_BRACE)  &kp LA(LS(RET))  &kp F16
                                                 &trans                 &trans            &trans            &none    &kp RIGHT_SHIFT  &none
             >;
         };
